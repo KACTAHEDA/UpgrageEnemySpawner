@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 5685881695809877754}
   - component: {fileID: 6751752387873876763}
   - component: {fileID: 5656748117011178045}
-  - component: {fileID: 3220046212553963290}
   - component: {fileID: 6949243467086221454}
   - component: {fileID: 5497274146639192371}
+  - component: {fileID: 3220046212553963290}
+  - component: {fileID: 6414562804737712276}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -86,19 +87,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3220046212553963290
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7996520853292161314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 886fd9e754ec21b45bf2ad88be88dad7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _speed: 4
 --- !u!54 &6949243467086221454
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -149,3 +137,30 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &3220046212553963290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7996520853292161314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 886fd9e754ec21b45bf2ad88be88dad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _maxLifeTime: 10
+  _mover: {fileID: 6414562804737712276}
+--- !u!114 &6414562804737712276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7996520853292161314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6131056c4344604c8338611a1d77e24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _speed: 5

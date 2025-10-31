@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7186217722236164311}
   - component: {fileID: 7882385001486729753}
   - component: {fileID: 6584817349865887142}
+  - component: {fileID: 8583956680649761345}
   m_Layer: 0
   m_Name: Enemy2
   m_TagString: Untagged
@@ -120,4 +121,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886fd9e754ec21b45bf2ad88be88dad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 3.5
+  _maxLifeTime: 8
+  _mover: {fileID: 8583956680649761345}
+--- !u!114 &8583956680649761345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3307009827231409099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6131056c4344604c8338611a1d77e24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _speed: 5

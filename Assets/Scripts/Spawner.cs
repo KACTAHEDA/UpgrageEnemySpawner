@@ -35,38 +35,40 @@ public class Spawner : MonoBehaviour
 
     private void SpawnEnemy()
     {
-        if(_points == null || _points.Count == 0)
+        if (_points == null || _points.Count == 0)
         {
             return;
         }
 
         int randomPointIndex = Random.Range(0, _points.Count);
-        var point = _points[randomPointIndex];
+        SpawnPoint point = _points[randomPointIndex];
         var pool = GetPool(point.EnemyPrefab);
         Enemy enemy = pool.Get();
 
-        enemy.Init(point.transform.position, point.Target.transform);
-        enemy.LifeEnd += (enemy) => EnemyIsDead(enemy, pool);      
+        enemy.Init(point.transform.position, point.Target);
+        enemy.LifeEnd += EnemyIsDead;
+
+        void EnemyIsDead(Enemy enemy)
+        {
+            enemy.LifeEnd -= EnemyIsDead;
+            pool.Release(enemy);
+        }
+
     }
 
-    private void EnemyIsDead(Enemy enemy, ObjectPool<Enemy> pool)
-    {
-        enemy.LifeEnd -= (enemy) => EnemyIsDead(enemy, pool);
-        pool.Release(enemy);
-    }
 
     private ObjectPool<Enemy> GetPool(Enemy prefab)
     {
         if (_pools.TryGetValue(prefab, out var pool) == false)
         {
             pool = new ObjectPool<Enemy>(
-            createFunc: () => Instantiate(prefab),
-            actionOnGet: (enemy) => enemy.gameObject.SetActive(true),
-            actionOnRelease: (enemy) => enemy.gameObject.SetActive(false),
-            actionOnDestroy: (enemy) => Destroy(enemy.gameObject),
-            collectionCheck: true,
-            defaultCapacity: _poolCapacity,
-            maxSize: _maxPoolSize);
+               createFunc: () => Instantiate(prefab),
+               actionOnGet: (enemy) => enemy.gameObject.SetActive(true),
+               actionOnRelease: (enemy) => enemy.gameObject.SetActive(false),
+               actionOnDestroy: (enemy) => Destroy(enemy.gameObject),
+               collectionCheck: true,
+               defaultCapacity: _poolCapacity,
+               maxSize: _maxPoolSize);
 
             _pools[prefab] = pool;
         }
